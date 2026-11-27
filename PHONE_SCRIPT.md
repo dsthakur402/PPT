@@ -1,18 +1,19 @@
 # PHONE SCRIPT — Dawn (approved idea pe locked)
 
 Studio status: Task **2hib41e2** = **In Progress** (idea approved).  
-Record **sirf** approved Goal + Plan steps ke according.
+**Metadata.rtf** = Mercor download at `/Users/dsthakur/mercor/dawn/Metadata.rtf` (project folder me **nahi** — recording pe mat dikhao).
 
 **Request / Goal (EXACT — TaskRecorder + Goal.txt + Metadata Request):**
 > I will diagnose why an existing unfinished Node.js microservice looks healthy but silently breaks a hard production constraint (RSS must stay under 150MB and cold start under 3.0s under a synthetic burst). In Cursor I will reproduce the quiet failure from logs and metrics hooks, implement two competing fixes on camera, measure both against the limits, and ship only the winner with a CI gate that fails if the limit is missed—for a small platform team that cannot raise the memory budget.
 
-**Metadata Task Description (Studio Plan se — mat badal):**
-1. Cursor LOOKUP — codebase / init / metrics
-2. Docker Desktop LOOKUP — burst + RSS/cold fail
-3. Cursor MODIFY — Fix A
-4. Docker Desktop LOOKUP — measure Fix A
-5. Cursor MODIFY — Fix B + choose winner
-6. Cursor CREATE — CI gate
+**Metadata Task Description (Mercor download — mat badal):**
+1. Investigate Node.js metrics and reproduce silent constraint violations under burst load.
+2. Observe real-time container memory and startup latency in Docker Desktop.
+3. Implement two competing architectural optimizations in Cursor.
+4. Benchmark both approaches against the 150MB RSS and 3.0-second cold start limits.
+5. Ship the winning optimization along with an automated CI enforcement gate.
+
+Topology: Cursor LOOKUP → Docker LOOKUP → Cursor MODIFY → Docker LOOKUP → Cursor MODIFY → Cursor CREATE
 
 Apps (TaskRecorder): **Cursor**, **Docker Desktop**, **Terminal.app**  
 (Terminal measure commands ke liye — idea supporting = Docker Desktop; Terminal add karo.)
@@ -43,7 +44,7 @@ Project: `/Users/dsthakur/mercor/dawn/quiet-fail-service`
    clear
    ```
 
-**Metadata.rtf:** Studio draft / approved Plan se match. Recording screen pe **mat** kholna. Submit pe Studio auto-fill bhi dega — check karke upload.
+**Metadata.rtf:** path = `/Users/dsthakur/mercor/dawn/Metadata.rtf` only. Project/`input 1`/`final output` me mat dalna. Recording screen pe **mat** kholna.
 
 ---
 
@@ -57,10 +58,10 @@ Project: `/Users/dsthakur/mercor/dawn/quiet-fail-service`
 
 ---
 
-# STEP 1 — Cursor LOOKUP (Metadata #1)
+# STEP 1 — Metadata #1 (investigate + reproduce setup)
 
 1. Cursor → `server.js`.
-2. BOLO: `"Step one: I am examining the microservice in the center editor, looking at initialization and metrics hooks."`
+2. BOLO: `"Step one: I am investigating the Node metrics and startup path in the center editor to understand the quiet failure."`
 3. Point buffer loop + busy-wait.
 4. BOLO: `"I am pointing at the eager buffer pool and the warm-up busy wait. These can push RSS and cold start over budget while health still returns okay."`
 5. Open naive `Dockerfile`.
@@ -109,10 +110,10 @@ Save.
 
 ---
 
-# STEP 2 — Docker LOOKUP + FAIL (Metadata #2)
+# STEP 2 — Metadata #2 (Docker memory / startup observe) + FAIL
 
 1. Terminal.
-2. BOLO: `"Step two: I am running the synthetic measure from the command prompt in the center of the Terminal window to reproduce the quiet failure."`
+2. BOLO: `"Step two: I am running the measure harness from the command prompt in the center of the Terminal window, then I will observe memory and startup in Docker Desktop."`
 3. RUN: `bash scripts/measure.sh`
 4. Build ke dauran bolo: building image, waiting for health, reading RSS.
 5. DEKHO: `RESULT: FAIL` (cold ~5s, rss >150).
@@ -122,11 +123,11 @@ Save.
 
 ---
 
-# STEP 3 — Fix A (Metadata #3) — lean Docker + cold start
+# STEP 3 — Metadata #3 (Fix A — first competing optimization)
 
 Approved idea Fix A: lean packaging + defer non-critical init.
 
-1. BOLO: `"Step three: Fix A in the center editor. I am replacing the naive root latest Dockerfile with a slim non-root image, and removing the blocking warm-up wait so cold start can drop under three seconds."`
+1. BOLO: `"Step three: I am implementing the first competing optimization in the center editor. I am replacing the naive root latest Dockerfile with a slim non-root image, and removing the blocking warm-up wait so cold start can drop under three seconds."`
 2. `Dockerfile` **replace** TYPE:
 
 ```dockerfile
@@ -152,9 +153,9 @@ while (Date.now() - bootStarted < 4500) {
 
 ---
 
-# STEP 4 — Measure Fix A (Metadata #4)
+# STEP 4 — Metadata #4 (benchmark Fix A)
 
-1. BOLO: `"Step four: I am measuring Fix A against the budgets."`
+1. BOLO: `"Step four: I am benchmarking Fix A against one hundred fifty megabytes RSS and three seconds cold start."`
 2. RUN: `bash scripts/measure.sh`
 3. DEKHO: cold OK, **RSS still FAIL**.
 4. BOLO: `"Fix A fixed cold start and improved packaging, but RSS is still over one hundred fifty megabytes. Fix A alone is not enough."`
@@ -162,12 +163,11 @@ while (Date.now() - bootStarted < 4500) {
 
 ---
 
-# STEP 5 — Fix B + winner (Metadata #5)
+# STEP 5 — Metadata #3 cont. / #4 cont. (Fix B) + winner
 
-Approved idea Fix B competing path — RSS side (eager heap).  
-(Compose cgroup alone RSS measure me pass nahi karata jab process 180MB hold kare — isliye measured Fix B = remove eager buffers.)
+Approved idea Fix B competing path — RSS side (eager heap).
 
-1. BOLO: `"Step five: Fix B in the center editor. I am removing the eager retained heap so RSS can stay under one hundred fifty megabytes."`
+1. BOLO: `"I am implementing the second competing optimization in the center editor. I am removing the eager retained heap so RSS can stay under one hundred fifty megabytes."`
 2. DELETE:
 
 ```js
@@ -189,16 +189,16 @@ function getScratch() {
 
 4. `/metrics` me `getScratch();` after `memoryUsage()`.
 5. Save.
-6. RUN: `bash scripts/measure.sh` → **PASS**.
+6. RUN: `bash scripts/measure.sh` → **PASS** (benchmark both / winner).
 7. BOLO: `"I am pointing at RESULT PASS. Comparing both fixes: Fix A won cold start and packaging; Fix B won RSS. The winner is keeping both measured changes."`
-8. Naive leftovers mat wapas lao. Winner = slim Dockerfile + no busy-wait + lazy buffers.
+8. Winner = slim Dockerfile + no busy-wait + lazy buffers.
 
 ---
 
-# STEP 6 — CI CREATE (Metadata #6)
+# STEP 6 — Metadata #5 (ship winner + CI gate)
 
 1. Open `.github/workflows/ci.yml`.
-2. BOLO: `"Step six: I am creating the CI budget gate in the center editor so the build fails if RSS or cold start miss the limit."`
+2. BOLO: `"Step five: I am shipping the winning optimization with a CI gate in the center editor so the build fails if RSS or cold start miss the limit."`
 3. Stub TODO hatao / replace — TYPE full file:
 
 ```yaml
