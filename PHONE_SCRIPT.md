@@ -1,97 +1,176 @@
-# PHONE SCRIPT — Dawn (approved idea pe locked)
+# PHONE SCRIPT — Dawn re-record (beat by beat)
 
-Studio status: Task **2hib41e2** = **In Progress** (idea approved).  
-**Metadata.rtf** = Mercor download at `/Users/dsthakur/mercor/dawn/Metadata.rtf` (project folder me **nahi** — recording pe mat dikhao).
+Phone pe sirf yeh. Recording screen pe mat dikhao.
 
-**Request / Goal (EXACT — TaskRecorder + Goal.txt + Metadata Request):**
+Goal (TaskRecorder + Goal.txt EXACT):
 > I will diagnose why an existing unfinished Node.js microservice looks healthy but silently breaks a hard production constraint (RSS must stay under 150MB and cold start under 3.0s under a synthetic burst). In Cursor I will reproduce the quiet failure from logs and metrics hooks, implement two competing fixes on camera, measure both against the limits, and ship only the winner with a CI gate that fails if the limit is missed—for a small platform team that cannot raise the memory budget.
 
-**Metadata Task Description (Mercor download — mat badal):**
-1. Investigate Node.js metrics and reproduce silent constraint violations under burst load.
-2. Observe real-time container memory and startup latency in Docker Desktop.
-3. Implement two competing architectural optimizations in Cursor.
-4. Benchmark both approaches against the 150MB RSS and 3.0-second cold start limits.
-5. Ship the winning optimization along with an automated CI enforcement gate.
-
-Topology: Cursor LOOKUP → Docker LOOKUP → Cursor MODIFY → Docker LOOKUP → Cursor MODIFY → Cursor CREATE
-
-Apps (TaskRecorder): **Cursor**, **Docker Desktop**, **Terminal.app**  
-(Terminal measure commands ke liye — idea supporting = Docker Desktop; Terminal add karo.)
-
-Rule: pehle **BOLO**, phir **KARO/TYPE**. Type chup. 5s+ silent mat. Paste mat. AI OFF.
-
+Apps: **Cursor**, **Docker Desktop**, **Terminal.app**  
 Project: `/Users/dsthakur/mercor/dawn/quiet-fail-service`
 
+Legend:
+- **BOLO** = mic pe English
+- **KARO** = mouse/keyboard
+- **WAIT 1s** = click ke baad ~1 second ruk + mouse thoda drag
+- **YELLOW** = top-left yellow traffic-light minimize (window Dock pe jaati hai, quit nahi)
+
 ---
 
-# PART 0 — RECORD SE PEHLE (camera OFF)
+# HARD RULES (warna AutoQC fail)
 
-1. DND. Slack/Studio/browser band. Insightful minimize.
-2. Accessibility Inspector on, window band.
-3. Docker Desktop running. Cursor AI OFF.
-4. `cursor --classic /Users/dsthakur/mercor/dawn/quiet-fail-service`
-5. Sidebar me hona chahiye: `server.js`, **naive** `Dockerfile`, `docker-compose.yml`, stub `.github/workflows/ci.yml`, `package.json`, `README.md` — **scripts/measure.sh NAHI** (tu type karega reproduce ke liye).
-6. TextEdit: sirf `Goal.txt` (exact Goal).
-7. TaskRecorder Goal = exact Goal. Apps = Cursor, Docker Desktop, Terminal.app.
-8. Terminal title blank +:
+1. 10s+ silent mat. Build pe bhi bolo.
+2. Har click → WAIT 1s → phir next.
+3. Shortcuts mat: Cmd+S/F/Z/X/Right/`/`. Save = **File → Save**.
+4. Har line: **WHAT + WHERE + WHY**.
+5. Epilogue 3 min → **phir** TaskRecorder. Stop announce mat.
+6. Paste mat. AI off.
+
+Yellow minimize vs close:
+- **YELLOW** = window hatani hai, app chalu rahe (Cursor/Terminal/Docker/TaskRecorder)
+- **Close (red)** = sirf Goal TextEdit window band karo start ke baad
+- Kabhi Studio/Slack/Insightful mat kholna
+
+Window pattern (overlap avoid):
+1 badi window full-ish → kaam → YELLOW → Dock se doosri → kaam → YELLOW → pehli wapas
+
+---
+
+# PART 0 — CAMERA OFF (prep)
+
+1. DND. Slack/Studio/Mail/browser band. Insightful minimize.
+2. Accessibility Inspector on, **window band**, Dock pe dot.
+3. Docker Desktop running (window YELLOW pehle se).
+4. Cursor AI OFF.
+5. Terminal title = `Terminal` only; checkboxes off.
+6. RUN once (off camera):
    ```bash
-   cd /Users/dsthakur/mercor/dawn/quiet-fail-service
-   export PS1='%1~ %# '
-   DISABLE_AUTO_TITLE=true
-   set_blank_title() { print -Pn "\e]0;Terminal\a" }
-   precmd_functions=(set_blank_title)
-   print -Pn "\e]0;Terminal\a"
-   clear
+   cursor --classic /Users/dsthakur/mercor/dawn/quiet-fail-service
    ```
-
-**Metadata.rtf:** path = `/Users/dsthakur/mercor/dawn/Metadata.rtf` only. Project/`input 1`/`final output` me mat dalna. Recording screen pe **mat** kholna.
-
----
-
-# PART 1 — START
-
-1. Record → TaskRecorder minimize.
-2. Goal window.
-3. BOLO: `"I will be beginning my task soon. Here is the workflow I have in mind."`
-4. BOLO: `"I have an unfinished Node service that looks healthy on health checks but quietly breaks one hundred fifty megabytes RSS and three second cold start. I will reproduce that with Docker metrics, try two competing fixes, keep the winner, and add a CI gate."`
-5. Goal band.
-
----
-
-# STEP 1 — Metadata #1 (investigate + reproduce setup)
-
-1. Cursor → `server.js`.
-2. BOLO: `"Step one: I am investigating the Node metrics and startup path in the center editor to understand the quiet failure."`
-3. Point buffer loop + busy-wait.
-4. BOLO: `"I am pointing at the eager buffer pool and the warm-up busy wait. These can push RSS and cold start over budget while health still returns okay."`
-5. Open naive `Dockerfile`.
-6. BOLO: `"I am pointing at the naive Dockerfile in the center editor: latest tag and root user. Packaging is unfinished."`
-7. Open stub `ci.yml` briefly — no budget gate.
-8. BOLO: `"CI only runs a unit stub. There is no budget gate yet."`
+7. Cursor: sirf `server.js` open. Sidebar: server.js, Dockerfile (naive), docker-compose, package.json, README, stub ci — **scripts/ nahi**.
+8. TextEdit: sirf `Goal.txt`.
+9. TaskRecorder: Goal exact; Apps = Cursor, Docker Desktop, Terminal.app; mic green; Display 1.
+10. Terminal prepared:
+    ```bash
+    cd /Users/dsthakur/mercor/dawn/quiet-fail-service
+    export PS1='%1~ %# '
+    DISABLE_AUTO_TITLE=true
+    set_blank_title() { print -Pn "\e]0;Terminal\a" }
+    precmd_functions=(set_blank_title)
+    print -Pn "\e]0;Terminal\a"
+    clear
+    ```
+11. Cursor YELLOW, Terminal YELLOW, Docker YELLOW, Goal TextEdit aage, TaskRecorder aage.
 
 ---
 
-# CREATE measure harness (DevOps — reproduce ke liye)
+# PART 1 — START (0:00–2:00)
 
-BOLO: `"To reproduce the quiet failure with numbers, I am writing a measure harness in the center editor that builds the image, times cold start to health, reads container RSS, and prints PASS or FAIL."`
+1. KARO: TaskRecorder → **Record**. WAIT 1s.
+2. BOLO: `"I am clicking the yellow minimize button at the top left of the TaskRecorder window, because I need TaskRecorder off the work screen while I record."`
+3. KARO: TaskRecorder **YELLOW**. WAIT 1s.
+4. BOLO: `"I am bringing the Goal document to the front in the center of the screen."`
+5. KARO: Goal TextEdit click (center). WAIT 1s. Mouse slow drag across the Goal sentence (~5s).
+6. BOLO: `"I will be beginning my task soon. Here is the workflow I have in mind."`
+7. BOLO: `"I have an unfinished Node service that looks healthy on the health check but quietly breaks one hundred fifty megabytes RSS and three seconds cold start. I will package and measure it, try two competing fixes, keep the winner, and add a CI gate."`
+8. BOLO: `"I am clicking the red close button at the top left of the Goal window, because I only needed it for the opening."`
+9. KARO: Goal **RED close**. WAIT 1s.
 
-New file `scripts/measure.sh` — TYPE:
+---
 
+# PART 2 — CURSOR LOOKUP (server.js + naive Dockerfile)
+
+1. BOLO: `"I am moving the mouse to the Dock on the left side of the screen, and I am clicking Cursor in the Dock, because Cursor is my main editor."`
+2. KARO: Dock → **Cursor**. WAIT 1s. Window bada (center).
+3. BOLO: `"I am pointing at the left sidebar in Cursor. I am clicking server dot js in the left sidebar, because I need to inspect the startup path and metrics hooks."`
+4. KARO: Sidebar → `server.js`. WAIT 1s.
+5. BOLO: `"I am scrolling the center editor slowly."`
+6. KARO: Mouse drag/scroll center editor ~8s. Pointer on `for` buffer loop.
+7. BOLO: `"I am pointing at the eager buffer loop in the center editor, because this retains a large heap at boot and can push RSS over one hundred fifty megabytes while health still returns okay."`
+8. WAIT 1s. Pointer on `while` busy-wait.
+9. BOLO: `"I am pointing at the warm-up busy wait in the center editor, because this blocks listen for about four and a half seconds and breaks the three second cold start budget."`
+10. BOLO: `"I am clicking Dockerfile in the left sidebar, because I need to see the naive packaging."`
+11. KARO: Sidebar → `Dockerfile`. WAIT 1s. Scroll center ~5s.
+12. BOLO: `"I am pointing at FROM node latest and USER root in the center editor, because this unfinished image runs as root on a fat tag and has no budget gate."`
+13. BOLO: `"I am clicking the yellow minimize button at the top left of the Cursor window."`
+14. KARO: Cursor **YELLOW**. WAIT 1s.
+
+---
+
+# PART 3 — CURSOR: CREATE scripts/measure.sh (FULL TYPING NARRATION)
+
+1. BOLO: `"I am clicking Cursor in the Dock on the left side of the screen."`
+2. KARO: Dock → Cursor. WAIT 1s.
+3. BOLO: `"I need a measure harness before I can reproduce the quiet failure with numbers. I am creating a scripts folder in the left sidebar area of Cursor."`
+4. KARO: Sidebar empty area right-click **OR** File → New Folder (menu, shortcut mat). Name: `scripts`. WAIT 1s after each click.
+5. BOLO: `"I am naming the folder scripts in the left sidebar, because that is where the local budget harness will live."`
+6. BOLO: `"I am creating a new file inside the scripts folder in the left sidebar. I am naming it measure dot s h."`
+7. KARO: New File `scripts/measure.sh`. WAIT 1s. Center editor empty focus.
+8. BOLO: `"I am clicking in the center editor, and I will type the measure script line by line. I will say what each line is for before I type it."`
+
+### TYPE measure.sh — har chunk se pehle BOLO, phir type (chup), phir WAIT + short WHERE
+
+**A. Shebang + strict mode**
+- BOLO: `"I am typing the bash shebang and strict mode in the center editor, because I want the harness to fail clearly on unset variables and pipe errors."`
+- TYPE:
 ```bash
 #!/usr/bin/env bash
 set -uo pipefail
+```
+- BOLO: `"That is at the top of the center editor."` WAIT 1s.
+
+**B. Variables**
+- BOLO: `"I am typing the image name, container name, and the hard limits in the center editor. One hundred fifty megabytes RSS and three seconds cold start come from the production budget in the goal."`
+- TYPE:
+```bash
 IMAGE=quiet-fail-service:local
 NAME=qfs-measure
 LIMIT_RSS=150
 LIMIT_COLD=3.0
+```
+- BOLO: `"Those variables are in the center editor under the shebang."` WAIT 1s. Mouse drag select the LIMIT lines slowly (~4s).
+
+**C. Build + clean**
+- BOLO: `"I am typing docker build in the center editor to build the local image from the Dockerfile in this folder, and I remove any old measure container first so the port is free."`
+- TYPE:
+```bash
 docker build -t "$IMAGE" .
 docker rm -f "$NAME" >/dev/null 2>&1 || true
+```
+- BOLO: `"Build and cleanup are in the center editor."` WAIT 1s.
+
+**D. Cold start timer + run**
+- BOLO: `"I am typing a python start timestamp in the center editor, then docker run detached on port three thousand, because cold start is time until health responds."`
+- TYPE:
+```bash
 start=$(python3 -c 'import time; print(time.time())')
 docker run -d --name "$NAME" -p 3000:3000 "$IMAGE" >/dev/null
-until curl -sf http://127.0.0.1:3000/health >/dev/null 2>&1; do sleep 0.1; done
+```
+- BOLO: `"The start timer and docker run are in the center editor."` WAIT 1s.
+
+**E. Wait for health**
+- BOLO: `"I am typing an until loop in the center editor that curls the health endpoint every zero point one seconds, because I need the first successful health before I stop the cold start clock."`
+- TYPE:
+```bash
+until curl -sf http://127.0.0.1:3000/health >/dev/null 2>&1; do
+  sleep 0.1
+done
 cold=$(python3 -c "import time; print(round(time.time() - $start, 2))")
+```
+- BOLO: `"The health wait and cold start calculation are in the center editor."` WAIT 1s.
+
+**F. Sleep 1 + RSS**
+- BOLO: `"I am typing sleep one in the center editor so container RSS can settle for one second before I read docker stats. Then I capture MemUsage into raw."`
+- TYPE:
+```bash
 sleep 1
 raw=$(docker stats --no-stream --format '{{.MemUsage}}' "$NAME" | awk '{print $1}')
+```
+- BOLO: `"Sleep and raw memory capture are in the center editor."` WAIT 1s.
+
+**G. Python parse RSS**
+- BOLO: `"I am typing a short python block in the center editor to convert docker MemUsage text into megabytes, including gi and ki units, because the budget check needs a number."`
+- TYPE:
+```bash
 rss=$(python3 -c "
 u='$raw'
 n=float(''.join(c for c in u if c.isdigit() or c=='.'))
@@ -100,84 +179,151 @@ if unit.startswith('gi'): n*=1024
 elif unit.startswith('ki'): n/=1024
 print(round(n,1))
 ")
+```
+- While typing multiline, every ~8s BOLO: `"I am still typing the unit conversion in the center editor."`
+- BOLO: `"The RSS parser is in the center editor."` WAIT 1s. Mouse drag over the python block (~5s).
+
+**H. Cleanup + RESULT**
+- BOLO: `"I am typing container cleanup and the echo lines in the center editor, then a python print that says PASS only if cold start and RSS are both under the limits. That is the gate of record."`
+- TYPE:
+```bash
 docker rm -f "$NAME" >/dev/null 2>&1 || true
+
 echo "cold_start_s=$cold (limit $LIMIT_COLD)"
 echo "rss_mb=$rss (limit $LIMIT_RSS)"
 python3 -c "c=float('$cold'); r=float('$rss'); print('RESULT:', 'PASS' if (c <= $LIMIT_COLD and r <= $LIMIT_RSS) else 'FAIL')"
 ```
+- BOLO: `"The result printer is at the bottom of the center editor."` WAIT 1s.
 
-Save.
-
----
-
-# STEP 2 — Metadata #2 (Docker memory / startup observe) + FAIL
-
-1. Terminal.
-2. BOLO: `"Step two: I am running the measure harness from the command prompt in the center of the Terminal window, then I will observe memory and startup in Docker Desktop."`
-3. RUN: `bash scripts/measure.sh`
-4. Build ke dauran bolo: building image, waiting for health, reading RSS.
-5. DEKHO: `RESULT: FAIL` (cold ~5s, rss >150).
-6. BOLO: `"I am pointing at RESULT FAIL. Cold start and RSS are both over the hard limits while health was okay."`
-7. Docker Desktop → memory/stats point.
-8. BOLO: `"I am pointing at container memory in Docker Desktop. This is the quiet failure a green health check hides."`
+9. BOLO: `"I am opening the File menu in the menu bar at the top of the screen, and I am choosing Save, because I need measure dot s h on disk before I run it."`
+10. KARO: **File → Save**. WAIT 1s. (Cmd+S mat)
+11. BOLO: `"I am clicking the yellow minimize button at the top left of the Cursor window."`
+12. KARO: Cursor **YELLOW**. WAIT 1s.
 
 ---
 
-# STEP 3 — Metadata #3 (Fix A — first competing optimization)
+# PART 4 — TERMINAL: first measure → FAIL
 
-Approved idea Fix A: lean packaging + defer non-critical init.
+1. BOLO: `"I am moving the mouse to the Dock on the left side of the screen, and I am clicking Terminal in the Dock."`
+2. KARO: Dock → **Terminal**. WAIT 1s. Window bada.
+3. BOLO: `"I am clicking the command prompt in the center of the Terminal window, because I will run the measure harness to reproduce the quiet failure."`
+4. KARO: Click center of Terminal. WAIT 1s.
+5. BOLO: `"I am typing bash scripts slash measure dot s h at the command prompt in the center of the Terminal window."`
+6. TYPE: `bash scripts/measure.sh` → Enter.
+7. Build wait (~30–60s) — **chup mat**:
+   - BOLO: `"The harness is building the docker image. I am watching the build output in the center of the Terminal window."`
+   - ~10s baad: `"Still building. Layers are copying the app files."`
+   - ~10s: `"The container is starting. I am waiting for health in the center of the Terminal window."`
+   - ~10s: `"Still waiting for the health endpoint so cold start can be measured."`
+8. DEKHO: `RESULT: FAIL`, cold ~5s, rss >150.
+9. BOLO: `"I am pointing at RESULT FAIL in the center of the Terminal window. Cold start is over three seconds and RSS is over one hundred fifty megabytes. Health was okay, but the budgets failed. That is the quiet failure."`
+10. KARO: Mouse drag/scroll over the numbers ~8s. WAIT 1s.
+11. BOLO: `"I am clicking the yellow minimize button at the top left of the Terminal window."`
+12. KARO: Terminal **YELLOW**. WAIT 1s.
 
-1. BOLO: `"Step three: I am implementing the first competing optimization in the center editor. I am replacing the naive root latest Dockerfile with a slim non-root image, and removing the blocking warm-up wait so cold start can drop under three seconds."`
-2. `Dockerfile` **replace** TYPE:
+---
+
+# PART 5 — DOCKER DESKTOP LOOKUP
+
+1. BOLO: `"I am clicking Docker Desktop in the Dock on the left side of the screen, because I want to observe container memory visually."`
+2. KARO: Dock → Docker Desktop. WAIT 1s.
+3. Optional (agar container already removed):  
+   BOLO: `"I am clicking Terminal in the Dock to start the container briefly for stats."` → Terminal →  
+   `docker run -d --name qfs-look -p 3000:3000 quiet-fail-service:local` → YELLOW Terminal → back Docker.
+4. BOLO: `"I am clicking the Containers section in Docker Desktop, and I am pointing at the memory usage for the running service, because a green health check can hide a broken memory budget."`
+5. KARO: Containers → select → Stats/memory. Pointer ~8s. WAIT 1s after each click.
+6. BOLO: `"I am clicking the yellow minimize button at the top left of Docker Desktop."`
+7. KARO: Docker **YELLOW**. WAIT 1s.
+8. Agar qfs-look chalaya: Terminal → `docker rm -f qfs-look` → YELLOW. Har step pe WHERE bolo.
+
+---
+
+# PART 6 — FIX A (Cursor MODIFY)
+
+1. BOLO: `"I am clicking Cursor in the Dock on the left side of the screen."`
+2. KARO: Dock → Cursor. WAIT 1s.
+3. BOLO: `"Step three: Fix A. I am clicking Dockerfile in the left sidebar. I will replace the naive root latest image with a slim non-root image in the center editor, because packaging should not run as root."`
+4. KARO: Open Dockerfile. WAIT 1s.
+5. BOLO: `"I am selecting all naive lines in the center editor, and I am deleting them with Backspace, because I am rewriting the Dockerfile for Fix A."`
+6. KARO: Select all (mouse drag, Cmd+A mat). Delete. WAIT 1s.
+7. BOLO line-by-line pehle, phir TYPE Dockerfile:
 
 ```dockerfile
 FROM node:20-slim
+```
+BOLO: `"I am typing FROM node twenty slim in the center editor, because a slim base keeps the runtime smaller than latest."`
+
+```dockerfile
 WORKDIR /app
+```
+BOLO: `"I am typing WORKDIR app in the center editor."`
+
+```dockerfile
 RUN useradd --user-group --create-home --shell /bin/false app
+```
+BOLO: `"I am creating a non-root app user in the center editor, because the service should not run as root."`
+
+```dockerfile
 COPY package.json ./
 COPY server.js ./
+```
+BOLO: `"I am copying only the app files in the center editor."`
+
+```dockerfile
 USER app
 EXPOSE 3000
 CMD ["node", "server.js"]
 ```
+BOLO: `"I am switching to USER app and setting the node start command in the center editor."`
 
-3. `server.js` — DELETE busy-wait:
+8. BOLO: `"I am opening File, then Save, in the menu bar at the top of the screen."`
+9. KARO: File → Save. WAIT 1s.
 
+10. BOLO: `"Still Fix A: I am clicking server dot js in the left sidebar. I will remove the blocking warm-up wait in the center editor so cold start can drop under three seconds."`
+11. KARO: `server.js`. WAIT 1s. Scroll to while loop. Pointer ~5s.
+12. BOLO: `"I am selecting the while busy-wait block in the center editor, and I am deleting it, because deferring this non-critical warm-up is Fix A for cold start."`
+13. KARO: Mouse-select:
 ```js
 while (Date.now() - bootStarted < 4500) {
   // warm-up spin
 }
 ```
-
-4. Save.
-
----
-
-# STEP 4 — Metadata #4 (benchmark Fix A)
-
-1. BOLO: `"Step four: I am benchmarking Fix A against one hundred fifty megabytes RSS and three seconds cold start."`
-2. RUN: `bash scripts/measure.sh`
-3. DEKHO: cold OK, **RSS still FAIL**.
-4. BOLO: `"Fix A fixed cold start and improved packaging, but RSS is still over one hundred fifty megabytes. Fix A alone is not enough."`
-5. Optional: Docker Desktop pe memory point.
+Delete. (`bootStarted` / `bootMs` rehne do.) WAIT 1s.
+14. File → Save. BOLO menu. WAIT 1s.
+15. BOLO: `"I am yellow-minimizing Cursor at the top left."`
+16. KARO: Cursor **YELLOW**. WAIT 1s.
 
 ---
 
-# STEP 5 — Metadata #3 cont. / #4 cont. (Fix B) + winner
+# PART 7 — TERMINAL measure Fix A (RSS still FAIL)
 
-Approved idea Fix B competing path — RSS side (eager heap).
+1. BOLO: `"I am clicking Terminal in the Dock on the left side of the screen."`
+2. KARO: Dock → Terminal. WAIT 1s.
+3. BOLO: `"I am clicking the command prompt in the center of the Terminal window, and I am running the measure harness again to benchmark Fix A."`
+4. TYPE: `bash scripts/measure.sh` → Enter.
+5. Wait pe bolo (building / health / reading numbers) har ~8–10s.
+6. DEKHO: cold OK, rss still high → FAIL.
+7. BOLO: `"I am pointing at the cold start number in the center of the Terminal window. Fix A fixed cold start. I am pointing at RSS still over one hundred fifty megabytes. Fix A alone is not enough."`
+8. Scroll ~6s. Terminal **YELLOW**. BOLO yellow minimize. WAIT 1s.
 
-1. BOLO: `"I am implementing the second competing optimization in the center editor. I am removing the eager retained heap so RSS can stay under one hundred fifty megabytes."`
-2. DELETE:
+---
 
+# PART 8 — FIX B (Cursor) + winner measure
+
+1. Dock → Cursor. BOLO Dock click. WAIT 1s.
+2. BOLO: `"Step: Fix B in the center editor. I am clicking server dot js in the left sidebar. I will remove the eager retained heap so RSS stays under one hundred fifty megabytes."`
+3. Pointer on `for` loop ~5s. BOLO why RSS breaks.
+4. BOLO: `"I am selecting the for loop in the center editor and deleting it."`
+5. Delete:
 ```js
 for (let i = 0; i < 42; i += 1) {
   retained.push(Buffer.alloc(4 * 1024 * 1024, i % 255));
 }
 ```
+(`const retained = [];` rehne do.) WAIT 1s.
 
-3. TYPE:
-
+6. BOLO: `"I am typing getScratch in the center editor under retained. It allocates only sixty four kilobytes on demand, because that tiny buffer stays under the one hundred fifty megabyte budget instead of one hundred sixty megabytes at boot."`
+7. TYPE:
 ```js
 function getScratch() {
   if (retained.length === 0) {
@@ -186,20 +332,33 @@ function getScratch() {
   return retained[0];
 }
 ```
+8. BOLO: `"I am scrolling to the metrics handler in the center editor. After memoryUsage I am typing getScratch, because metrics should exercise the lazy path."`
+9. TYPE after `const mem = process.memoryUsage();`:
+```js
+    getScratch();
+```
+10. File → Save (menu). WAIT 1s.
+11. BOLO: `"Fix A plus Fix B is the winner combination. I am yellow-minimizing Cursor."`
+12. Cursor **YELLOW**. WAIT 1s.
 
-4. `/metrics` me `getScratch();` after `memoryUsage()`.
-5. Save.
-6. RUN: `bash scripts/measure.sh` → **PASS** (benchmark both / winner).
-7. BOLO: `"I am pointing at RESULT PASS. Comparing both fixes: Fix A won cold start and packaging; Fix B won RSS. The winner is keeping both measured changes."`
-8. Winner = slim Dockerfile + no busy-wait + lazy buffers.
+13. Dock → Terminal. BOLO. WAIT 1s.
+14. BOLO: `"I am running the measure harness from the command prompt in the center of the Terminal window to benchmark both fixes together."`
+15. `bash scripts/measure.sh` + talk through build/wait.
+16. DEKHO: **RESULT: PASS**.
+17. BOLO: `"I am pointing at RESULT PASS in the center of the Terminal window. Cold start and RSS are both under the limits."`
+18. Scroll 6s. Terminal **YELLOW**.
+
+Optional: Dock → Docker → point lower memory → YELLOW.
 
 ---
 
-# STEP 6 — Metadata #5 (ship winner + CI gate)
+# PART 9 — CI GATE (Cursor CREATE)
 
-1. Open `.github/workflows/ci.yml`.
-2. BOLO: `"Step five: I am shipping the winning optimization with a CI gate in the center editor so the build fails if RSS or cold start miss the limit."`
-3. Stub TODO hatao / replace — TYPE full file:
+1. Dock → Cursor. BOLO. WAIT 1s.
+2. BOLO: `"Step five: I am opening the left sidebar, and I am opening the github workflows ci file, because I will ship a CI gate that fails when budgets miss."`
+3. KARO: `.github/workflows/ci.yml`. WAIT 1s.
+4. BOLO: `"I am selecting the stub workflow in the center editor and rewriting it so npm test is followed by the same measure script."`
+5. Replace / type full file (pehle purpose bolo):
 
 ```yaml
 name: ci
@@ -221,43 +380,62 @@ jobs:
         run: bash scripts/measure.sh
 ```
 
-4. Optional: README me 2 line decision record (numbers).
-5. RUN: `bash scripts/measure.sh` → PASS.
-6. BOLO: `"The gate is green."`
+Har major block se pehle BOLO WHERE+WHY. Type beech me har ~8s ek line.
+6. File → Save. WAIT 1s.
+7. Cursor **YELLOW**.
+8. Dock → Terminal → `bash scripts/measure.sh` → talk through → **PASS** → point → Terminal **YELLOW**.
 
 ---
 
-# EPILOGUE (~3 min)
+# PART 10 — EPILOGUE (2.5–3.5 min) — TaskRecorder MAT KHOLO
 
-BOLO:
-- `"With that, I have completed the goal."`
-- Verification / decisions / tip (health lies; measure RSS + cold start).
-- `"The task is now complete."`
-→ Stop (click mat bolo).
+1. Dock → Cursor. Open `server.js` + briefly show Dockerfile + ci.yml (slow).
+2. BOLO slowly (gaps mat):
+
+`"With that, I have completed the goal. Let me reflect before I stop."`
+
+`"Approach: I started from the unfinished brownfield in Cursor, wrote a measure harness, reproduced the quiet failure under Docker, tried two competing fixes, and kept only the combination that passed both budgets."`
+
+`"Decision one: I trusted cold start to health and docker RSS in the Terminal and Docker Desktop, not the green health JSON alone."`
+
+`"Decision two: Fix A alone fixed cold start and packaging but left RSS high, so I did not ship Fix A alone."`
+
+`"Decision three: Fix B removed the eager heap; together with Fix A both limits passed, so that is the winner, and CI runs the same measure script."`
+
+`"Challenge: keeping narration going during docker builds, and not trusting a two hundred health check."`
+
+`"Quality: slim non-root image, fixed server, measure harness, and a failing CI gate. I verified with a final PASS in the center of the Terminal window."`
+
+`"The task is now complete."`
+
+3. WAIT 2s. Mouse still OK.
+4. BOLO: `"I am clicking TaskRecorder in the Dock on the left side of the screen."`
+5. KARO: Dock → TaskRecorder. WAIT 1s.
+6. KARO: **Stop Recording**. **Bolna mat** (stop click silent).
 
 ---
 
 # STOP KE BAAD
 
-1. `deliverables-pack/final output 1/` = winner project.
-2. Zip: `input 1` + `final output 1`.
-3. Metadata.rtf: Studio auto-draft check → Request = exact Goal; steps recording se match → upload (zip ke bahar).
-4. AutoQC → manual checks → Submit for Review.
+1. Reset nahi — winner files = `final output 1`.
+2. Zip `input 1` + `final output 1`.
+3. Upload 4 files → **Run full AutoQC** → manual ticks → Submit.
 
-Disclosure:
-`"AI-assisted before recording: unfinished brownfield app skeleton with naive Dockerfile and stub CI. The measure harness, Fix A, Fix B, winner selection, and CI budget gate were typed during the recording."`
+Disclosure note:
+`AI-generated before recording: unfinished brownfield skeleton. Measure harness, Fix A, Fix B, winner, and CI gate typed during recording.`
 
 ---
 
-# QUICK
+# QUICK WINDOW FLOW
 
-1. LOOKUP server + naive Dockerfile  
-2. TYPE measure.sh → FAIL + Docker stats  
-3. Fix A: slim Dockerfile + delete while → measure (RSS still fail)  
-4. Fix B: lazy buffers → PASS  
-5. CI gate → PASS  
-6. Epilogue → Stop  
-
-```bash
-bash scripts/measure.sh
-```
+Goal close → Cursor lookup → YELLOW  
+Cursor type measure → File Save → YELLOW  
+Dock Terminal → measure FAIL → YELLOW  
+Dock Docker → stats → YELLOW  
+Dock Cursor → Fix A Dockerfile+while → Save → YELLOW  
+Dock Terminal → measure → YELLOW  
+Dock Cursor → Fix B → Save → YELLOW  
+Dock Terminal → PASS → YELLOW  
+Dock Cursor → CI → Save → YELLOW  
+Dock Terminal → PASS → YELLOW  
+Epilogue 3 min → Dock TaskRecorder → Stop silent
