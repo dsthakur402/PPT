@@ -1,37 +1,82 @@
-# PHONE SCRIPT — Dawn re-record (beat by beat)
+# PHONE SCRIPT — Dawn re-record #3 (beat by beat)
 
-Phone pe sirf yeh. Recording screen pe mat dikhao.
+Phone pe sirf yeh. Recording screen pe mat dikhao.  
+**Dispute mat** — silence + click Majors real hain. Re-record only.
 
 Goal (TaskRecorder + Goal.txt EXACT):
 > I will diagnose why an existing unfinished Node.js microservice looks healthy but silently breaks a hard production constraint (RSS must stay under 150MB and cold start under 3.0s under a synthetic burst). In Cursor I will reproduce the quiet failure from logs and metrics hooks, implement two competing fixes on camera, measure both against the limits, and ship only the winner with a CI gate that fails if the limit is missed—for a small platform team that cannot raise the memory budget.
 
 Apps: **Cursor**, **Docker Desktop**, **Terminal.app**  
-Project: `/Users/dsthakur/mercor/dawn/quiet-fail-service`
+Project: `/Users/dsthakur/mercor/dawn/quiet-fail-service` (already reset to input 1)
 
 Legend:
 - **BOLO** = mic pe English
 - **KARO** = mouse/keyboard
-- **WAIT 1s** = click ke baad ~1 second ruk + mouse thoda drag
-- **YELLOW** = top-left yellow traffic-light minimize (window Dock pe jaati hai, quit nahi)
+- **WAIT 1s** = click → aloud `"one"` → mouse 1s drag → tabhi next click/type/scroll
+- **YELLOW** = top-left yellow traffic-light minimize
 
 ---
 
-# HARD RULES (warna AutoQC fail)
+# HARD RULES — yeh 2 checks pehle fail hue (17 silence + fast clicks)
 
-1. 10s+ silent mat. Build pe bhi bolo.
-2. Har click → WAIT 1s → phir next.
-3. Shortcuts mat: Cmd+S/F/Z/X/Right/`/`. Save = **File → Save**.
-4. Har line: **WHAT + WHERE + WHY**.
-5. Epilogue 3 min → **phir** TaskRecorder. Stop announce mat.
-6. Paste mat. AI off.
+## A) SILENCE — kabhi 10s+ chup mat (15s = Major fail)
+
+Last take: 17 silences (longest 39s). Zyada typing + docker wait pe.
+
+### CODE TYPE KARTE WAQT — HARD RULE (tumhari request)
+**Jab bhi koi bhi code type karo (measure.sh / Dockerfile / server.js / CI / Terminal command): bolna 5 second se zyada band mat ho.**
+
+Pattern (har file, har line):
+1. Pehle BOLO WHAT + WHERE + WHY (1 sentence)
+2. Type **≤5 seconds**
+3. Turant filler: `"I am still typing in the center editor."`
+4. Phir next 5s type → filler → repeat until chunk done
+5. Chunk khatam → WHERE: `"That line is in the center editor."`
+
+- 1 lambi line (python / docker run): beech mein ruko, filler bolo, phir continue.
+- Docker build / health wait: har **5–6s** ek sentence (neeche bank).
+- Scroll / mouse drag pe bhi bolo: `"I am still reading the center editor."`
+
+**FILLER BANK** (type/wait pe har ≤5s ek — rotate):
+- `"I am still typing in the center editor."`
+- `"I am still typing the next line in the center editor."`
+- `"I am still typing this command in the center of the Terminal window."`
+- `"I am still waiting for the docker build in the center of the Terminal window."`
+- `"I am still waiting for the health endpoint in the Terminal window."`
+- `"I am still reading the numbers in the center of the Terminal window."`
+- `"I am still editing the Dockerfile in the center editor."`
+- `"I am still editing server dot js in the center editor."`
+- `"I am waiting for the UI to settle after that click."`
+
+## B) CLICK PAUSE — har click ke baad ~1.0s+ (0.2–0.9s = fail)
+
+Last take: 50+ fast clicks (Docker / sidebar / Terminal clusters).
+
+**Click recipe (har baar):**
+1. BOLO what/where/why
+2. KARO: **one click only**
+3. BOLO aloud: `"one"` (slow) while mouse drifts 1s
+4. Tabhi next click / type / scroll
+
+- Double-click mat. Rapid sidebar spam mat.
+- Docker Desktop: **max 2 clicks** total (Containers → one container). Stats pe hover, spam click nahi.
+- New folder / new file: har menu step pe alag WAIT 1s + `"one"`.
+- Enter key after a command = treat like click → WAIT 1s before scrolling.
+
+## C) Baaki (pehle se pass / safe)
+
+1. Shortcuts mat. Save = **File → Save**.
+2. WHAT + WHERE + WHY (Narration AutoQC already passed — same style).
+3. Epilogue **poora** → **phir** TaskRecorder. Stop announce mat.
+4. Paste mat. AI off. Studio/Slack/Mail mat.
 
 Yellow minimize vs close:
-- **YELLOW** = window hatani hai, app chalu rahe (Cursor/Terminal/Docker/TaskRecorder)
-- **Close (red)** = sirf Goal TextEdit window band karo start ke baad
+- **YELLOW** = window hatani hai, app chalu rahe
+- **Close (red)** = sirf Goal TextEdit start ke baad
 - Kabhi Studio/Slack/Insightful mat kholna
 
-Window pattern (overlap avoid):
-1 badi window full-ish → kaam → YELLOW → Dock se doosri → kaam → YELLOW → pehli wapas
+Window pattern:
+1 badi window → kaam → YELLOW → Dock se doosri → kaam → YELLOW
 
 ---
 
@@ -107,7 +152,8 @@ Window pattern (overlap avoid):
 7. KARO: New File `scripts/measure.sh`. WAIT 1s. Center editor empty focus.
 8. BOLO: `"I am clicking in the center editor, and I will type the measure script line by line. I will say what each line is for before I type it."`
 
-### TYPE measure.sh — har chunk se pehle BOLO, phir type (chup), phir WAIT + short WHERE
+### TYPE measure.sh — BOLO → TYPE ≤5s → `"I am still typing in the center editor."` → repeat
+**5s se zyada chup type mat.** Lambi line = beech mein filler, phir continue.
 
 **A. Shebang + strict mode**
 - BOLO: `"I am typing the bash shebang and strict mode in the center editor, because I want the harness to fail clearly on unset variables and pipe errors."`
@@ -116,7 +162,7 @@ Window pattern (overlap avoid):
 #!/usr/bin/env bash
 set -uo pipefail
 ```
-- BOLO: `"That is at the top of the center editor."` WAIT 1s.
+- BOLO: `"That is at the top of the center editor."` WAIT 1s (`"one"`).
 
 **B. Variables**
 - BOLO: `"I am typing the image name, container name, and the hard limits in the center editor. One hundred fifty megabytes RSS and three seconds cold start come from the production budget in the goal."`
@@ -180,7 +226,7 @@ elif unit.startswith('ki'): n/=1024
 print(round(n,1))
 ")
 ```
-- While typing multiline, every ~8s BOLO: `"I am still typing the unit conversion in the center editor."`
+- While typing multiline: **har ≤5s** BOLO: `"I am still typing the unit conversion in the center editor."` — 5s se zyada chup mat.
 - BOLO: `"The RSS parser is in the center editor."` WAIT 1s. Mouse drag over the python block (~5s).
 
 **H. Cleanup + RESULT**
@@ -209,12 +255,14 @@ python3 -c "c=float('$cold'); r=float('$rss'); print('RESULT:', 'PASS' if (c <= 
 3. BOLO: `"I am clicking the command prompt in the center of the Terminal window, because I will run the measure harness to reproduce the quiet failure."`
 4. KARO: Click center of Terminal. WAIT 1s.
 5. BOLO: `"I am typing bash scripts slash measure dot s h at the command prompt in the center of the Terminal window."`
-6. TYPE: `bash scripts/measure.sh` → Enter.
-7. Build wait (~30–60s) — **chup mat**:
-   - BOLO: `"The harness is building the docker image. I am watching the build output in the center of the Terminal window."`
-   - ~10s baad: `"Still building. Layers are copying the app files."`
-   - ~10s: `"The container is starting. I am waiting for health in the center of the Terminal window."`
-   - ~10s: `"Still waiting for the health endpoint so cold start can be measured."`
+6. TYPE: `bash scripts/measure.sh` → Enter. **WAIT 1s + `"one"`** (Enter = click).
+7. Build/health wait — **har 6–8s** filler (10s gap = danger, 15s = fail):
+   - `"The harness is building the docker image in the center of the Terminal window."`
+   - `"I am still waiting for the docker build in the center of the Terminal window."`
+   - `"Still building. I am watching the layer output in the Terminal window."`
+   - `"The container is starting. I am waiting for health in the center of the Terminal window."`
+   - `"I am still waiting for the health endpoint in the Terminal window."`
+   - `"I am still waiting for cold start and RSS numbers in the Terminal window."`
 8. DEKHO: `RESULT: FAIL`, cold ~5s, rss >150.
 9. BOLO: `"I am pointing at RESULT FAIL in the center of the Terminal window. Cold start is over three seconds and RSS is over one hundred fifty megabytes. Health was okay, but the budgets failed. That is the quiet failure."`
 10. KARO: Mouse drag/scroll over the numbers ~8s. WAIT 1s.
@@ -223,18 +271,17 @@ python3 -c "c=float('$cold'); r=float('$rss'); print('RESULT:', 'PASS' if (c <= 
 
 ---
 
-# PART 5 — DOCKER DESKTOP LOOKUP
+# PART 5 — DOCKER DESKTOP LOOKUP (max 2–3 clicks — last take yahan fail hua)
 
 1. BOLO: `"I am clicking Docker Desktop in the Dock on the left side of the screen, because I want to observe container memory visually."`
-2. KARO: Dock → Docker Desktop. WAIT 1s.
-3. Optional (agar container already removed):  
-   BOLO: `"I am clicking Terminal in the Dock to start the container briefly for stats."` → Terminal →  
-   `docker run -d --name qfs-look -p 3000:3000 quiet-fail-service:local` → YELLOW Terminal → back Docker.
-4. BOLO: `"I am clicking the Containers section in Docker Desktop, and I am pointing at the memory usage for the running service, because a green health check can hide a broken memory budget."`
-5. KARO: Containers → select → Stats/memory. Pointer ~8s. WAIT 1s after each click.
+2. KARO: Dock → Docker Desktop. **WAIT 1s + `"one"`**. Window bada. Mouse drift ~3s. BOLO: `"Docker Desktop is open in the center of the screen."`
+3. Optional short container (agar measure ne already hata diya):
+   - BOLO Terminal Dock → WAIT 1s → type `docker run -d --name qfs-look -p 3000:3000 quiet-fail-service:local` → Enter → WAIT 1s → YELLOW Terminal (bolo yellow) → WAIT 1s → Docker Dock → WAIT 1s.
+4. BOLO: `"I am clicking Containers once in the left sidebar of Docker Desktop."`
+5. KARO: **one click** Containers. WAIT 1s + `"one"`. Mouse drift. BOLO: `"I am pointing at the running service row in the center of Docker Desktop, because a green health check can hide a broken memory budget."` Hover/pointer **8–10s**, **extra clicks mat**.
 6. BOLO: `"I am clicking the yellow minimize button at the top left of Docker Desktop."`
-7. KARO: Docker **YELLOW**. WAIT 1s.
-8. Agar qfs-look chalaya: Terminal → `docker rm -f qfs-look` → YELLOW. Har step pe WHERE bolo.
+7. KARO: Docker **YELLOW**. WAIT 1s + `"one"`.
+8. Agar qfs-look: Terminal → WAIT 1s → `docker rm -f qfs-look` → WAIT 1s → YELLOW.
 
 ---
 
@@ -300,8 +347,8 @@ Delete. (`bootStarted` / `bootMs` rehne do.) WAIT 1s.
 1. BOLO: `"I am clicking Terminal in the Dock on the left side of the screen."`
 2. KARO: Dock → Terminal. WAIT 1s.
 3. BOLO: `"I am clicking the command prompt in the center of the Terminal window, and I am running the measure harness again to benchmark Fix A."`
-4. TYPE: `bash scripts/measure.sh` → Enter.
-5. Wait pe bolo (building / health / reading numbers) har ~8–10s.
+4. TYPE: `bash scripts/measure.sh` → Enter. WAIT 1s + `"one"`.
+5. Wait pe **har 6–8s** filler bank (building / health / numbers). Chup mat.
 6. DEKHO: cold OK, rss still high → FAIL.
 7. BOLO: `"I am pointing at the cold start number in the center of the Terminal window. Fix A fixed cold start. I am pointing at RSS still over one hundred fifty megabytes. Fix A alone is not enough."`
 8. Scroll ~6s. Terminal **YELLOW**. BOLO yellow minimize. WAIT 1s.
@@ -343,7 +390,7 @@ function getScratch() {
 
 13. Dock → Terminal. BOLO. WAIT 1s.
 14. BOLO: `"I am running the measure harness from the command prompt in the center of the Terminal window to benchmark both fixes together."`
-15. `bash scripts/measure.sh` + talk through build/wait.
+15. `bash scripts/measure.sh` → Enter → WAIT 1s + `"one"` → **har 6–8s** filler until RESULT.
 16. DEKHO: **RESULT: PASS**.
 17. BOLO: `"I am pointing at RESULT PASS in the center of the Terminal window. Cold start and RSS are both under the limits."`
 18. Scroll 6s. Terminal **YELLOW**.
@@ -383,7 +430,7 @@ jobs:
 Har major block se pehle BOLO WHERE+WHY. Type beech me har ~8s ek line.
 6. File → Save. WAIT 1s.
 7. Cursor **YELLOW**.
-8. Dock → Terminal → `bash scripts/measure.sh` → talk through → **PASS** → point → Terminal **YELLOW**.
+8. Dock → Terminal → WAIT 1s → `bash scripts/measure.sh` → Enter → WAIT 1s → **har 6–8s** filler → **PASS** → point ~8s → Terminal **YELLOW**.
 
 ---
 
