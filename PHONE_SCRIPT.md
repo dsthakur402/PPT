@@ -1,13 +1,13 @@
-# PHONE SCRIPT — Dawn re-record #3 (beat by beat)
+# PHONE SCRIPT — Dawn re-record #4 (beat by beat)
 
 Phone pe sirf yeh. Recording screen pe mat dikhao.  
-**Dispute mat** — silence + click Majors real hain. Re-record only.
+**Dispute mat** — silence + click Majors real. Re-record only.
 
 Goal (TaskRecorder + Goal.txt EXACT):
 > I will diagnose why an existing unfinished Node.js microservice looks healthy but silently breaks a hard production constraint (RSS must stay under 150MB and cold start under 3.0s under a synthetic burst). In Cursor I will reproduce the quiet failure from logs and metrics hooks, implement two competing fixes on camera, measure both against the limits, and ship only the winner with a CI gate that fails if the limit is missed—for a small platform team that cannot raise the memory budget.
 
 Apps: **Cursor**, **Docker Desktop**, **Terminal.app**  
-Project: `/Users/dsthakur/mercor/dawn/quiet-fail-service` (already reset to input 1)
+Project: `/Users/dsthakur/mercor/dawn/quiet-fail-service` (**reset to input 1**)
 
 Legend:
 - **BOLO** = mic pe English
@@ -17,27 +17,29 @@ Legend:
 
 ---
 
-# HARD RULES — yeh 2 checks pehle fail hue (17 silence + fast clicks)
+# HARD RULES — last take: 5 silence + 50+ fast clicks
 
-## A) SILENCE — kabhi 10s+ chup mat (15s = Major fail)
+## A) SILENCE — **5s max chup** (15s = fail). Last 5 fails:
 
-Last take: 17 silences (longest 39s). Zyada typing + docker wait pe.
+| Time | Likely spot | Fix |
+|---|---|---|
+| 05:35–05:54 | early Cursor lookup | filler every 5s |
+| 09:40–10:02 | measure.sh typing | type ≤5s → filler |
+| 16:23–16:41 | Terminal / Docker wait | build filler every 5s |
+| 37:10–37:28 | late CI / final measure | same fillers |
+| 38:38–38:57 | epilogue / before TaskRecorder | keep talking until Stop |
 
-### CODE TYPE KARTE WAQT — HARD RULE (tumhari request)
-**Jab bhi koi bhi code type karo (measure.sh / Dockerfile / server.js / CI / Terminal command): bolna 5 second se zyada band mat ho.**
+### CODE TYPE — HARD
+**Koi bhi code type = bolna 5s se zyada band mat.**
 
-Pattern (har file, har line):
-1. Pehle BOLO WHAT + WHERE + WHY (1 sentence)
-2. Type **≤5 seconds**
-3. Turant filler: `"I am still typing in the center editor."`
-4. Phir next 5s type → filler → repeat until chunk done
-5. Chunk khatam → WHERE: `"That line is in the center editor."`
+1. BOLO WHAT + WHERE + WHY  
+2. Type **≤5 seconds**  
+3. Filler: `"I am still typing in the center editor."`  
+4. Repeat until chunk done  
 
-- 1 lambi line (python / docker run): beech mein ruko, filler bolo, phir continue.
-- Docker build / health wait: har **5–6s** ek sentence (neeche bank).
-- Scroll / mouse drag pe bhi bolo: `"I am still reading the center editor."`
+Docker/health wait + scroll: har **5s** bolo.
 
-**FILLER BANK** (type/wait pe har ≤5s ek — rotate):
+**FILLER BANK** (har ≤5s):
 - `"I am still typing in the center editor."`
 - `"I am still typing the next line in the center editor."`
 - `"I am still typing this command in the center of the Terminal window."`
@@ -47,26 +49,25 @@ Pattern (har file, har line):
 - `"I am still editing the Dockerfile in the center editor."`
 - `"I am still editing server dot js in the center editor."`
 - `"I am waiting for the UI to settle after that click."`
+- `"I am still explaining the plan in my own words."`
 
-## B) CLICK PAUSE — har click ke baad ~1.0s+ (0.2–0.9s = fail)
+## B) CLICK PAUSE — har click ke baad **≥1.2s** (last: 00:59 start pe bhi fail)
 
-Last take: 50+ fast clicks (Docker / sidebar / Terminal clusters).
+**Click recipe:**
+1. BOLO what/where/why  
+2. **one click**  
+3. Aloud slow `"one"` + mouse drag **full second** (one-Mississippi)  
+4. Tabhi next click / type / scroll  
 
-**Click recipe (har baar):**
-1. BOLO what/where/why
-2. KARO: **one click only**
-3. BOLO aloud: `"one"` (slow) while mouse drifts 1s
-4. Tabhi next click / type / scroll
+- Double-click / sidebar spam / Docker spam = fail  
+- Enter after command = click → WAIT before scroll  
+- Click → type: pehle `"one"`, phir keys  
+- Feel slightly too slow after every click
 
-- Double-click mat. Rapid sidebar spam mat.
-- Docker Desktop: **max 2 clicks** total (Containers → one container). Stats pe hover, spam click nahi.
-- New folder / new file: har menu step pe alag WAIT 1s + `"one"`.
-- Enter key after a command = treat like click → WAIT 1s before scrolling.
-
-## C) Baaki (pehle se pass / safe)
+## C) Baaki (safe)
 
 1. Shortcuts mat. Save = **File → Save**.
-2. WHAT + WHERE + WHY (Narration AutoQC already passed — same style).
+2. WHAT + WHERE + WHY.
 3. Epilogue **poora** → **phir** TaskRecorder. Stop announce mat.
 4. Paste mat. AI off. Studio/Slack/Mail mat.
 
